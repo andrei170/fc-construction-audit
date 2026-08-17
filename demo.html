@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>FC Construction — Website Concept by AG1</title>
+<style>
+  :root{
+    --bg:#0f1113; --panel:#171a1d; --panel2:#1f2327; --ink:#eef0f2; --mut:#a3aab1;
+    --line:#2a2f34; --copper:#b5651d; --copper2:#d98842; --slate:#38434d; --good:#79c996;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .sans{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  a{color:inherit;text-decoration:none}
+
+  .ribbon{background:var(--copper);color:#fff;text-align:center;font-size:12.5px;font-weight:700;
+    padding:7px 12px;letter-spacing:.08em;text-transform:uppercase;font-family:Arial,sans-serif}
+
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line)}
+  .logo{font-size:19px;font-weight:700;letter-spacing:.02em}
+  .logo span{color:var(--copper2)}
+  .navlic{font-size:11.5px;color:var(--mut);font-family:Arial,sans-serif}
+  .navright{display:flex;align-items:center;gap:16px}
+  .navcta{background:var(--copper);color:#fff;font-weight:800;font-size:14px;
+    padding:11px 20px;border-radius:6px;font-family:Arial,sans-serif;letter-spacing:.03em}
+
+  .hero{position:relative;min-height:80vh;display:flex;align-items:center;
+    background:linear-gradient(rgba(12,14,16,.7),rgba(12,14,16,.85)),
+    url('https://static.wixstatic.com/media/3a5c0214d9384d24a6b55685b65eb68e.jpg') center/cover}
+  .hero .wrap{padding-top:70px;padding-bottom:70px}
+  .heroin{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+  @media(max-width:880px){.heroin{grid-template-columns:1fr}}
+  .kick{color:var(--copper2);font-size:13px;letter-spacing:.28em;text-transform:uppercase;font-family:Arial,sans-serif;font-weight:700}
+  h1{font-size:clamp(32px,4.6vw,50px);line-height:1.14;font-weight:700;margin:16px 0 18px;max-width:15ch}
+  .hero p{font-size:17px;color:#d7dbdf;max-width:52ch;margin-bottom:22px}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-block;font-weight:800;font-size:15px;padding:15px 27px;border-radius:6px;
+    letter-spacing:.02em;font-family:Arial,sans-serif}
+  .btn.copper{background:linear-gradient(135deg,var(--copper2),var(--copper));color:#fff}
+  .btn.ghost{border:1.5px solid #ffffff45;color:#fff}
+  .hero .micro{margin-top:18px;font-size:13.5px;color:#c1c7cc;font-family:Arial,sans-serif}
+  .hero .micro b{color:var(--copper2)}
+  .herocard{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:26px;
+    box-shadow:0 30px 60px rgba(0,0,0,.5)}
+  .herocard h3{font-size:19px;margin-bottom:4px;font-family:Georgia,serif}
+  .herocard .sub{font-family:Arial,sans-serif;font-size:13px;color:var(--mut);margin-bottom:16px}
+  .herocard label{display:block;font-family:Arial,sans-serif;font-size:11.5px;color:var(--mut);
+    text-transform:uppercase;letter-spacing:.1em;margin:11px 0 5px}
+  .herocard select,.herocard input{width:100%;background:#0c0e10;border:1px solid var(--line);border-radius:8px;
+    color:var(--ink);padding:11px 13px;font-size:14px;font-family:Arial,sans-serif}
+  .herocard .btn{width:100%;text-align:center;margin-top:16px;border:none;cursor:pointer;font-size:15px}
+  .herocard .note{font-family:Arial,sans-serif;font-size:11.5px;color:var(--good);margin-top:10px;text-align:center}
+
+  .trust{border-bottom:1px solid var(--line);background:var(--panel)}
+  .trust .wrap{display:flex;justify-content:space-between;gap:18px;padding:20px 24px;flex-wrap:wrap}
+  .titem{font-family:Arial,sans-serif;font-size:13.5px;color:var(--mut)}
+  .titem b{color:var(--ink);display:block;font-size:16px;margin-bottom:2px}
+  .titem b .star{color:var(--copper2)}
+
+  section{padding:72px 0}
+  .eyebrow{color:var(--copper2);font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;font-family:Arial,sans-serif;font-weight:700}
+  h2{font-size:clamp(25px,3.2vw,36px);font-weight:700;margin:12px 0 14px}
+  .lede{color:var(--mut);font-size:16px;max-width:62ch}
+
+  .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}
+  @media(max-width:860px){.svc{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.svc{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+    transition:transform .25s ease, border-color .25s ease}
+  .card:hover{transform:translateY(-4px);border-color:var(--copper)}
+  .card .ph{height:190px;background-size:cover;background-position:center}
+  .card .bd{padding:18px 20px 22px}
+  .card h3{font-size:17px;margin-bottom:6px}
+  .card p{font-size:13.5px;color:var(--mut);font-family:Arial,sans-serif;margin-bottom:10px}
+  .card .rng{display:inline-block;font-family:Arial,sans-serif;font-size:12.5px;font-weight:700;
+    color:var(--copper2);border:1px solid var(--copper);border-radius:999px;padding:5px 12px}
+
+  .areas{margin-top:28px;display:flex;flex-wrap:wrap;gap:9px}
+  .areas span{font-family:Arial,sans-serif;font-size:13.5px;color:var(--mut);border:1px solid var(--line);
+    border-radius:999px;padding:7px 14px}
+
+  .band{background:var(--slate);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .band .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-top:60px;padding-bottom:60px}
+  @media(max-width:860px){.band .wrap{grid-template-columns:1fr}}
+  ul.steps{list-style:none;margin-top:8px}
+  ul.steps li{display:flex;gap:16px;padding:13px 0;border-bottom:1px solid #ffffff1a;font-family:Arial,sans-serif}
+  ul.steps li:last-child{border-bottom:none}
+  .n{flex:0 0 38px;height:38px;border-radius:99px;background:var(--copper);color:#fff;display:flex;
+    align-items:center;justify-content:center;font-weight:900;font-size:16px}
+  ul.steps b{display:block;font-size:15px;margin-bottom:3px}
+  ul.steps p{font-size:13.5px;color:#d5dde3}
+
+  .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}
+  .gal div{height:200px;border-radius:10px;background-size:cover;background-position:center;
+    transition:transform .25s ease}
+  .gal div:hover{transform:scale(1.025)}
+  @media(max-width:760px){.gal{grid-template-columns:1fr 1fr}}
+
+  .refbox{background:var(--panel2);border:1px solid var(--copper);border-radius:16px;padding:28px;margin-top:36px}
+  .refbox h3{font-family:Georgia,serif;font-size:19px;margin-bottom:10px;color:var(--copper2)}
+  .refbox p{font-family:Arial,sans-serif;font-size:14.5px;color:var(--mut)}
+
+  .cta-final{text-align:center;padding:80px 0;position:relative;
+    background:linear-gradient(rgba(12,14,16,.8),rgba(12,14,16,.92)),
+    url('https://static.wixstatic.com/media/11062b_13d2498480ba491f9c27ea56ef5a45c1~mv2.jpeg') center/cover}
+  .cta-final h2{font-size:clamp(27px,3.8vw,42px)}
+  .cta-final p{color:#d7dbdf;margin:12px auto 26px;max-width:52ch}
+
+  footer{padding:32px 0 90px;border-top:1px solid var(--line);color:var(--mut);font-family:Arial,sans-serif;font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+  .callbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#0c0e10;border-top:1px solid var(--copper);
+    display:flex;gap:10px;justify-content:center;padding:10px 14px}
+  .callbar a{flex:1;max-width:260px;text-align:center;font-family:Arial,sans-serif;
+    font-weight:800;font-size:14.5px;padding:13px 10px;border-radius:8px}
+  .callbar .c1{background:var(--copper);color:#fff}
+  .callbar .c2{border:1.5px solid var(--copper);color:var(--ink)}
+</style>
+</head>
+<body>
+
+<div class="ribbon">Website concept prepared for FC Construction by AG1 Consulting — not the live site</div>
+
+<div class="wrap">
+  <nav>
+    <div class="logo">FC <span>Construction</span></div>
+    <div class="navright">
+      <div class="navlic">Licensed &amp; Insured · Boulder County</div>
+      <a class="navcta" href="#quote">Get My Free Estimate</a>
+    </div>
+  </nav>
+</div>
+
+<div class="hero">
+  <div class="wrap heroin">
+    <div>
+      <div class="kick">Boulder County &amp; the Front Range · Since 2017</div>
+      <h1>Nine years of Front Range roofs, built to last through the hail.</h1>
+      <p>Metal and shingle roofing, waterproofing, repairs and insurance claims — licensed, insured, and owner-run since 2017.</p>
+      <div class="cta-row">
+        <a class="btn ghost" href="tel:7209373626">Call or text (720) 937-3626</a>
+      </div>
+      <div class="micro"><b>Free estimates</b> — a real assessment and a straight answer, whether it needs repairing or replacing.</div>
+    </div>
+    <div class="herocard" id="quote">
+      <h3>Get a Free Estimate</h3>
+      <div class="sub">Takes a minute. No obligation either way.</div>
+      <label>What do you need?</label>
+      <select><option>Roof repair</option><option>Roof replacement — shingle</option><option>Roof replacement — metal</option><option>Leak identification</option><option>Waterproofing</option><option>Insurance claim help</option><option>Not sure — need an assessment</option></select>
+      <label>Your town</label>
+      <select><option>Boulder</option><option>Longmont</option><option>Lafayette</option><option>Louisville</option><option>Erie</option><option>Broomfield</option><option>Superior</option><option>Somewhere else nearby</option></select>
+      <label>Name &amp; phone</label>
+      <input type="text" placeholder="Name and best number">
+      <label>Email (so we can send it in writing)</label>
+      <input type="email" placeholder="you@email.com">
+      <button class="btn copper" type="button">Get My Free Estimate</button>
+      <div class="note">Free · No obligation · Licensed &amp; insured</div>
+    </div>
+  </div>
+</div>
+
+<div class="trust">
+  <div class="wrap">
+    <div class="titem"><b>Since 2017</b>Nine years on Front Range roofs</div>
+    <div class="titem"><b>Licensed &amp; insured</b>Boulder County general contractor</div>
+    <div class="titem"><b>Francesco Candela</b>Owner-run, on every job</div>
+    <div class="titem"><b>Free estimates</b>Repair or replace, told straight</div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="eyebrow">What we do</div>
+    <h2>Roofing built for Colorado weather.</h2>
+    <p class="lede">Hail, wind and snow load are the whole design problem on the Front Range. Everything below is specified around that.</p>
+    <div class="svc">
+      <div class="card"><div class="ph" style="background-image:url('https://static.wixstatic.com/media/d0fe00_82784f2ac6d549ccb867c6b9ab0bfc89~mv2.jpg')"></div><div class="bd"><h3>Metal Roofing</h3><p>Standing seam and panel systems built for hail and snow load.</p><span class="rng">Free estimate</span></div></div>
+      <div class="card"><div class="ph" style="background-image:url('https://static.wixstatic.com/media/d0fe00_d5cc9cca9fdd4e939404c0208f43afd1~mv2.jpg')"></div><div class="bd"><h3>Shingle Roofing</h3><p>Full replacements including impact-resistant options for hail country.</p><span class="rng">Free estimate</span></div></div>
+      <div class="card"><div class="ph" style="background-image:url('https://static.wixstatic.com/media/a3c153_56669e38ce904a728a6246879d546efe~mv2.jpg')"></div><div class="bd"><h3>Roof Repairs</h3><p>Targeted repairs when a full replacement isn't warranted yet.</p><span class="rng">Repair first</span></div></div>
+      <div class="card"><div class="ph" style="background-image:url('https://static.wixstatic.com/media/3a5c0214d9384d24a6b55685b65eb68e.jpg')"></div><div class="bd"><h3>Leak Identification</h3><p>Finding the actual source, not just patching where it shows.</p><span class="rng">Diagnostic</span></div></div>
+      <div class="card"><div class="ph" style="background-image:url('https://static.wixstatic.com/media/11062b_13d2498480ba491f9c27ea56ef5a45c1~mv2.jpeg')"></div><div class="bd"><h3>Waterproofing</h3><p>Decks, flat sections and problem details sealed properly.</p><span class="rng">Full detail</span></div></div>
+      <div class="card"><div class="ph" style="background-image:url('https://static.wixstatic.com/media/d0fe00_82784f2ac6d549ccb867c6b9ab0bfc89~mv2.jpg')"></div><div class="bd"><h3>Insurance Claims</h3><p>Hail and storm damage documented properly for your adjuster.</p><span class="rng">Claim support</span></div></div>
+    </div>
+    <div class="areas">
+      <span>Boulder</span><span>Longmont</span><span>Lafayette</span><span>Louisville</span><span>Erie</span><span>Superior</span>
+      <span>Broomfield</span><span>Westminster</span><span>Arvada</span><span>Thornton</span><span>Golden</span>
+      <span>Wheat Ridge</span><span>Frederick</span><span>Firestone</span><span>Mead</span><span>Denver</span>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">How it works</div>
+      <h2>Free estimate, honest answer, no pressure.</h2>
+      <p class="lede" style="color:#d5dde3">The same process on a small repair as on a full replacement.</p>
+    </div>
+    <ul class="steps">
+      <li><span class="n">1</span><span><b>Tell us what's happening</b><p>Call, text, or send the form — whichever suits, day or evening.</p></span></li>
+      <li><span class="n">2</span><span><b>Free on-site assessment</b><p>A proper look at the roof, not a guess from the driveway.</p></span></li>
+      <li><span class="n">3</span><span><b>Repair or replace, in writing</b><p>A straight recommendation and a written estimate you can compare.</p></span></li>
+      <li><span class="n">4</span><span><b>Claim handled if there is one</b><p>Hail damage documented for your insurer, start to finish.</p></span></li>
+    </ul>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">The work</div>
+    <h2>Real Front Range projects.</h2>
+    <div class="gal">
+      <div style="background-image:url('https://static.wixstatic.com/media/3a5c0214d9384d24a6b55685b65eb68e.jpg')"></div>
+      <div style="background-image:url('https://static.wixstatic.com/media/d0fe00_82784f2ac6d549ccb867c6b9ab0bfc89~mv2.jpg')"></div>
+      <div style="background-image:url('https://static.wixstatic.com/media/11062b_13d2498480ba491f9c27ea56ef5a45c1~mv2.jpeg')"></div>
+      <div style="background-image:url('https://static.wixstatic.com/media/a3c153_56669e38ce904a728a6246879d546efe~mv2.jpg')"></div>
+    </div>
+
+    <div class="refbox">
+      <h3>Nine years of referrals, with somewhere for them to land</h3>
+      <p>Almost all of FC Construction's work has come through referrals — which says everything about the standard of it. The problem with a referral-only pipeline is that it only grows as fast as the number of people who already know you, and it leaves nothing behind for the ones who don't.</p>
+      <p style="margin-top:12px">This concept changes that in three places: a form so people can reach you outside a phone call, an email field so estimates can go out in writing, and a town selector so a homeowner in Lafayette or Erie sees a company that works where they live. Everything a referral already trusts, made visible to someone who's never heard your name.</p>
+    </div>
+  </div>
+</section>
+
+<div class="cta-final">
+  <div class="wrap">
+    <div class="eyebrow">Ready when you are</div>
+    <h2>Free estimate. Straight answer. Nine years behind it.</h2>
+    <p>Licensed and insured, serving Boulder County and the Front Range since 2017.</p>
+    <a class="btn copper" href="tel:7209373626">Call or text (720) 937-3626</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>FC Construction LLC · Boulder County, CO · (720) 937-3626 · Licensed &amp; Insured · Since 2017</div>
+    <div>Website concept by AG1 Consulting · Not the live website</div>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="c1" href="tel:7209373626">📞 Call or Text</a>
+  <a class="c2" href="#quote">Free Estimate</a>
+</div>
+
+</body>
+</html>
